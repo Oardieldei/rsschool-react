@@ -31,3 +31,27 @@
 - **Decision & justification:** Student synced search input with URL via `useSearchParams`, so page resets to 1 on search and URL stays the source of truth.
 - **Concepts explained:** `useParams()` returns `string | undefined`; guard needed before using ID as string. Search param must be read from URL on mount, not just written on submit.
 - **TODO:** Fetch character list in `CharactersPage` (declarative), fetch detail in `CharacterPage`, loading indicator, error handling, pagination controls synced to `?page=`, About content, 404 content, unit tests, E2E tests.
+
+## 2026-12-18 — API choice
+
+- **Did:** Student selected https://digi-api.com/api/v1/ as the data source instead of Rick & Morty API due to rate-limit concerns.
+- **Options considered:** Rick & Morty API (suggested in task) vs digi-api.com. Criteria: key-free, paginated, has detail endpoints, no aggressive rate limits.
+- **Decision & justification:** Student chose digi-api.com after mentor recommendation about rate limits.
+- **Concepts explained:** Before coding, student must explore API: list endpoint with pagination format, detail endpoint by ID, search/filter support, response shape for TypeScript types (no `any`).
+- **TODO:** Report API findings (list URL + page param, detail URL, search support, response fields), then implement fetching with useEffect/useState inside components.
+
+## 2026-12-18 — API structure explored
+
+- **Did:** Reviewed live digi-api.com responses for list and detail endpoints.
+- **Options considered:** None — information gathering step.
+- **Decision & justification:** API confirmed suitable: list returns `{ content: [{id, name, href, image}], pageable: {currentPage, elementsOnPage, totalElements, totalPages, previousPage, nextPage} }`, detail returns full object with nested arrays (images, levels, types, attributes, fields, descriptions, skills, priorEvolutions, nextEvolutions). Search supported via `?name=`. Pagination nuance: `page=0` appears in `previousPage` on page 1, so URL page param may be 0-indexed while `currentPage` is 1 — must guard against negative page when building pagination controls.
+- **Concepts explained:** TypeScript types needed for list item, detail object, and pageable meta (no `any`). `useEffect` + `useState` for declarative fetching; `useSearchParams` to read `page` and `search` from URL.
+- **TODO:** Define TS types in a shared file; implement `CharactersPage` fetching with loading/error states; pagination controls sync with `?page=`; implement `CharacterPage` detail fetch; then About, 404, unit tests, E2E tests.
+
+## 2026-12-18 — TypeScript interfaces for digi-api
+
+- **Did:** Created interfaces in `src/interfaces/`: `ContentItem` (list item: id, name, href, image), `CharactersList` (content + pageable with currentPage, elementsOnPage, totalElements, totalPages, previousPage, nextPage), `Character` (full detail with nested arrays for images, levels, types, attributes, fields, descriptions, skills, priorEvolutions, nextEvolutions), plus `DigimonField`, `DigimonDescription`, `DigimonSkill`, `DigimonEvolutions`. All arrays typed as `[]` (not tuples). `pnpm tsc --noEmit` and `pnpm lint` pass clean.
+- **Options considered:** None — information gathering / type definition step based on live API responses.
+- **Decision & justification:** Student defined TS types matching actual digi-api.com response shape; no `any` used. Page param nuance noted: `previousPage` uses `page=0` on page 1, `currentPage` is 1 — guard against negative page in pagination controls.
+- **Concepts explained:** `[Type]` is a tuple (exactly one element); `Type[]` is an array. API responses must be matched exactly to avoid type errors under `strict: true`.
+- **TODO:** Implement `CharactersPage` fetching with loading/error states; pagination controls sync with `?page=`; implement `CharacterPage` detail fetch; then About, 404, unit tests, E2E tests.

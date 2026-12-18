@@ -15,7 +15,7 @@ const Full = () => {
     setQuery(value);
     setSearchParams({
       search: value,
-      page: '1',
+      page: '0',
     });
   };
 
