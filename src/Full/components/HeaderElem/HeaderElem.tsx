@@ -3,7 +3,7 @@ import Navigation from './Navigation/Navigation';
 const HeaderElem = () => {
   return (
     <header className="header">
-      <p>character catalog</p>
+      <h1>character catalog</h1>
       <Navigation />
     </header>
   );
