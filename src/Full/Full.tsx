@@ -6,6 +6,8 @@ import CharacterPage from './pages/CharactersPage/CharacterPage/CharacterPage';
 import AboutPage from './pages/AboutPage/AboutPage';
 import Error404Page from './pages/Error404Page/Error404Page';
 
+import './Full.css';
+
 const Full = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();

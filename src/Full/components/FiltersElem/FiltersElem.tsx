@@ -1,6 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
 import { useFilterOptions } from '../../../hooks/useFilterOptions';
 
+import './FiltersElem.css';
+
 const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
 
 const FiltersElem = () => {
@@ -21,7 +23,7 @@ const FiltersElem = () => {
   };
 
   return (
-    <div>
+    <div className="filters__wrapper">
       <select
         disabled={isLoading}
         value={searchParams.get('attribute') || ''}

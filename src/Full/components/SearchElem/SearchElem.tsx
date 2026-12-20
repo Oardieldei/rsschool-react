@@ -1,6 +1,8 @@
 import { useState, type SubmitEvent, type ChangeEvent } from 'react';
 import Button from '../Button/Button';
 
+import './SearchElem.css';
+
 interface SearchProps {
   onSearch?: (query: string) => void;
   initialValue?: string;

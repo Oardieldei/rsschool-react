@@ -1,0 +1,9 @@
+.search_form {
+  display: flex;
+  padding: 0 20px 20px;
+}
+
+.search__input {
+  width: 100%;
+  font-size: 16px;
+}

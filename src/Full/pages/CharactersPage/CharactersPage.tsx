@@ -3,6 +3,8 @@ import useCatalog from '../../../hooks/useCatalog';
 import DigimonCard from '../../components/DigimonCard/DigimonCard';
 import Button from '../../components/Button/Button';
 
+import './CharactersPage.css';
+
 const CharactersPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { search } = useLocation();
@@ -47,16 +49,20 @@ const CharactersPage = () => {
   return (
     <div className="characters__wrapper">
       <div>
-        <p>Digimons</p>
+        <p className="characters__title">Digimons</p>
         {isLoading && !error && <p>Loading...</p>}
         {!isLoading && error && <p>Error: {error}</p>}
         {info && !isLoading && !error && (
           <div className="cards_container">
-            {info && !info.content && <p>Ничего не найдено</p>}
+            {!info.content && <p>Ничего не найдено</p>}
             {info.content &&
               info.content.length > 0 &&
               info.content.map((digimon) => (
-                <Link to={`/characters/${digimon.id}${search}`} key={digimon.id}>
+                <Link
+                  to={`/characters/${digimon.id}${search}`}
+                  key={digimon.id}
+                  className="characters__item"
+                >
                   <DigimonCard name={digimon.name} image={digimon.image} />
                 </Link>
               ))}
@@ -69,6 +75,7 @@ const CharactersPage = () => {
           >
             Prev
           </Button>
+          <span>{page + 1}</span>
           <Button disabled={!info?.pageable?.nextPage} onClick={() => handlePageChange(page + 1)}>
             Next
           </Button>

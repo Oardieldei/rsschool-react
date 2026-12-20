@@ -1,0 +1,48 @@
+.character__fullinfo {
+  width: 400px;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+.character__close_btn {
+  width: fit-content;
+  height: fit-content;
+  align-self: flex-end;
+}
+
+.character__title {
+  font-size: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.character__sub_info__title {
+  font-weight: 700;
+}
+
+.character__sub_info__text__items,
+.character__sub_info__text-img__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.character__sub_info__text__item,
+.character__sub_info__text-img__item__wrapper {
+  background-color: #e6e6e6;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.character__sub_info__text-img__item__wrapper {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.character__sub_info__text-img__item__image {
+  width: 15px;
+  height: 15px;
+}

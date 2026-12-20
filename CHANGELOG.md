@@ -81,3 +81,12 @@
 - **Concepts explained:** Rules of Hooks — hooks must run unconditionally at the top level of the component, not inside conditions; optional chaining guards empty arrays; error state resets before each fetch to avoid stale messages.
 - **TODO:** Fix lint errors (rules-of-hooks in `CharacterPage`, max-lines warnings), run `pnpm format:fix`, add unit/E2E tests, About/404 content, deployment.
 - **Skills used:** /hooks-review
+
+## 2026-12-20 — Pages content, styles, and 404 navigation fix
+
+- **Did:** Filled `HomePage` (welcome text), `AboutPage` (author info + link to RS School React course), `Error404Page` (404 message + Go Back via `navigate(-1)` instead of `window.history.back()`). Added current page display (`page + 1`) in pagination. Added per-component/page CSS files (`Full.css`, `FiltersElem.css`, `HeaderElem.css`, `Navigation.css`, `SearchElem.css`, `AppLayout.css`, `AboutPage.css`, `CharactersPage.css`, `CharacterPage.css`, `Error404Page.css`, `HomePage.css`), removed `style.css`, changed `index.html` stylesheet link to favicon link.
+- **Options considered:** 404 back navigation via `window.history.back()` vs React Router `navigate(-1)`. Criteria: navigation must not bypass the router (TASK.md penalty -50 for direct DOM/window navigation). Student chose `navigate(-1)`.
+- **Decision & justification:** Student chose `navigate(-1)` to stay within React Router and avoid the penalty for bypassing the router.
+- **Concepts explained:** `window.location`/`window.history` calls bypass React Router and break client-side navigation; `useNavigate` keeps navigation inside the router and preserves the SPA behavior.
+- **TODO:** Unit tests (Vitest/RTL) for routing/pagination/detail with mocked network; E2E tests (Playwright) for paginate/open-close detail/search/404; fix max-lines-per-function lint warnings; deploy app and add live link to PR.
+- **Skills used:** none
