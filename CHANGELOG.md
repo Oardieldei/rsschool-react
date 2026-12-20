@@ -55,3 +55,11 @@
 - **Decision & justification:** Student defined TS types matching actual digi-api.com response shape; no `any` used. Page param nuance noted: `previousPage` uses `page=0` on page 1, `currentPage` is 1 — guard against negative page in pagination controls.
 - **Concepts explained:** `[Type]` is a tuple (exactly one element); `Type[]` is an array. API responses must be matched exactly to avoid type errors under `strict: true`.
 - **TODO:** Implement `CharactersPage` fetching with loading/error states; pagination controls sync with `?page=`; implement `CharacterPage` detail fetch; then About, 404, unit tests, E2E tests.
+
+## 2026-12-20 — API layer, catalog hook, filters and search synced to URL
+
+- **Did:** Added `src/api/catalogApi.ts` (`getCatalogData` with `fetch` to digi-api.com, error handling via `response.ok`), `src/api/filtersApi.ts` (`getFilterValueList` paginated fetch for attribute/level/xAntibody options), `src/hooks/useCatalog.ts` (declarative fetch with `useEffect`/`useState`, states `info`/`isLoading`/`error`, `ignore` cleanup, re-fetch on `page`/`pageSize`/filters/`name`/`exact` change), `src/hooks/useFilterOptions.ts` (loads attribute/level/xAntibody options). Synced search (`?name=`) and filters (`?attribute=`, `?level=`, `?xAntibody=`) with URL via `useSearchParams`/`setSearchParams` in `SearchElem`, `FiltersElem`, and `Full.tsx` (uses `navigate` to `/characters` on search, resets page to 0). Fixed `catalogApi.ts` URL to include `/api/v1/digimon` path. `pnpm tsc --noEmit` and `pnpm lint` pass clean.
+- **Options considered:** Search stored in local state only vs synced with URL; filters as separate state vs URL params. Criteria: URL reflects visible state, shareable links, back/forward works, page resets on search.
+- **Decision & justification:** Student synced search and filters with URL query params, page resets to 0 on search/filter change.
+- **Concepts explained:** `useEffect` dependency array controls re-fetch; `setIsLoading` in `useState` triggers re-render without re-running effect (not in deps). `URLSearchParams` for building query strings.
+- **TODO:** Connect `useCatalog` to `CharactersPage` (render list, loading, error, pagination controls); implement `CharacterPage` detail fetch; About content; 404 content; unit tests; E2E tests.

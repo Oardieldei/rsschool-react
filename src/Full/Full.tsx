@@ -1,35 +1,37 @@
-import { Route, Routes, useSearchParams } from 'react-router-dom';
+import { Route, Routes, useSearchParams, useNavigate } from 'react-router-dom';
 import AppLayout from './layouts/AppLayout/AppLayout';
 import HomePage from './pages/HomePage/HomePage';
 import CharactersPage from './pages/CharactersPage/CharactersPage';
 import CharacterPage from './pages/CharactersPage/CharacterPage/CharacterPage';
 import AboutPage from './pages/AboutPage/AboutPage';
 import Error404Page from './pages/Error404Page/Error404Page';
-import { useState } from 'react';
 
 const Full = () => {
-  const [query, setQuery] = useState('');
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const searchQuery = searchParams.get('name') || '';
 
-  const getSearchValue = (value: string) => {
-    setQuery(value);
-    setSearchParams({
-      search: value,
-      page: '0',
+  const handleSearch = (value: string) => {
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (value.trim()) {
+      nextParams.set('name', value.trim());
+    } else {
+      nextParams.delete('name');
+    }
+
+    nextParams.set('page', '0');
+
+    navigate({
+      pathname: '/characters',
+      search: nextParams.toString(),
     });
-  };
-
-  const getSearchValueParam = (): string => {
-    if (searchParams.get('search')) return String(searchParams.get('search'));
-    return '';
   };
 
   return (
     <Routes>
-      <Route
-        element={<AppLayout onSearch={getSearchValue} updateSearchInput={getSearchValueParam} />}
-      >
-        <Route path="/" element={<HomePage searchText={query} />} />
+      <Route element={<AppLayout onSearch={handleSearch} initialSearchValue={searchQuery} />}>
+        <Route path="/" element={<HomePage />} />
         <Route path="/characters" element={<CharactersPage />}>
           <Route path=":characterId" element={<CharacterPage />} />
         </Route>

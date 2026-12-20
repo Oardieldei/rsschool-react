@@ -5,16 +5,16 @@ import FiltersElem from '../../components/FiltersElem/FiltersElem';
 
 interface AppLayoutProps {
   onSearch: (value: string) => void;
-  updateSearchInput: () => string;
+  initialSearchValue: string;
 }
 
 const AppLayout = (props: AppLayoutProps) => {
-  const { onSearch, updateSearchInput } = props;
+  const { onSearch, initialSearchValue } = props;
 
   return (
     <>
       <HeaderElem />
-      <SearchElem onSearch={onSearch} updateSearchInput={updateSearchInput} />
+      <SearchElem onSearch={onSearch} initialValue={initialSearchValue} />
       <FiltersElem />
       <Outlet />
     </>

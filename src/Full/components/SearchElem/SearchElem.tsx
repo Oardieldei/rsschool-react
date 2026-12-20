@@ -3,25 +3,20 @@ import Button from '../Button/Button';
 
 interface SearchProps {
   onSearch?: (query: string) => void;
-  updateSearchInput: () => string;
+  initialValue?: string;
 }
 
-const SearchElem = ({ onSearch, updateSearchInput }: SearchProps) => {
-  const [query, setQuery] = useState('');
+const SearchElem = ({ onSearch, initialValue = '' }: SearchProps) => {
+  const [query, setQuery] = useState(initialValue);
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (onSearch) {
-      onSearch(query);
-    }
+    onSearch?.(query);
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setQuery(event.target.value);
   };
-
-  const searchValue = updateSearchInput();
 
   return (
     <form className="search_form" onSubmit={handleSubmit}>
@@ -31,7 +26,7 @@ const SearchElem = ({ onSearch, updateSearchInput }: SearchProps) => {
         placeholder="Search something..."
         autoComplete="off"
         type="search"
-        value={searchValue}
+        value={query}
         onChange={handleChange}
       />
       <Button className="search__button" type="submit">
