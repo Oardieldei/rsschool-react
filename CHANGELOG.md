@@ -63,3 +63,21 @@
 - **Decision & justification:** Student synced search and filters with URL query params, page resets to 0 on search/filter change.
 - **Concepts explained:** `useEffect` dependency array controls re-fetch; `setIsLoading` in `useState` triggers re-render without re-running effect (not in deps). `URLSearchParams` for building query strings.
 - **TODO:** Connect `useCatalog` to `CharactersPage` (render list, loading, error, pagination controls); implement `CharacterPage` detail fetch; About content; 404 content; unit tests; E2E tests.
+
+## 2026-12-20 — Detail link preserves list context via useLocation
+
+- **Did:** In `CharactersPage`, read the current location with `useLocation()` and append `search` to the card detail URL (`/characters/${id}${search}`), so page/filters/search stay in the URL when opening a detail.
+- **Options considered:** Build the detail path with the current query string (from `searchParams`/`useLocation`); pass a `Link` route object with `pathname` + `search`; use a URL-building helper; keep the list context outside the URL in router/local state. Criteria: shareable/bookmarkable detail URLs, back/forward, URL as source of truth, page + selected item in the URL, one place to build the URL, testability. Reading: `docs/router.md` → Link, useSearchParams, URL values, useLocation.
+- **Decision & justification:** Student chose `useLocation`: gets the current location immediately and substitutes it into the address; convenient and more readable than a new function.
+- **Concepts explained:** `location.search` includes the leading `?`; keeping the list query in the detail URL keeps the list context when the nested detail route renders; the list still reads `page`/filters from the URL.
+- **TODO:** Implement detail fetch/loading/close; reconcile page numbering with TASK.md (`?page=1` vs 0-based API); add unit/E2E tests; fix lint/format warnings.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-20 — Intermediate fixes and detail page
+
+- **Did:** Fixed `useCatalog` to clear `error` at the start of each fetch so stale errors don't show while reloading; fixed typo in `useCharacter` error message (`Wrong character`); guarded `info.images[0].href` with optional chaining in `CharacterPage`; moved `useCharacter` call unconditionally before the guard so it satisfies Rules of Hooks. Detail page now renders image/name/release date, description, levels/attributes/skills/fields and prior/next evolutions; Close navigates back to `/characters${search}` preserving list context.
+- **Options considered:** Keep 0-based page numbering as previously decided vs switch to `?page=1` per TASK.md FAQ. Criteria: consistency with digi-api (0-based), user perception, URL spec. Student decided to keep 0-based to avoid confusion.
+- **Decision & justification:** Student kept page numbering 0-based because switching to 1 would add more confusion than clarity.
+- **Concepts explained:** Rules of Hooks — hooks must run unconditionally at the top level of the component, not inside conditions; optional chaining guards empty arrays; error state resets before each fetch to avoid stale messages.
+- **TODO:** Fix lint errors (rules-of-hooks in `CharacterPage`, max-lines warnings), run `pnpm format:fix`, add unit/E2E tests, About/404 content, deployment.
+- **Skills used:** /hooks-review

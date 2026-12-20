@@ -19,6 +19,9 @@ const useCatalog = (
     let ignore = false;
 
     async function loadCatalog() {
+      setError(null);
+      setInfo(null);
+      setIsLoading(true);
       try {
         const data = await getCatalogData(
           page,
@@ -39,9 +42,7 @@ const useCatalog = (
           setInfo(null);
         }
       } finally {
-        if (!ignore) {
-          setIsLoading(false);
-        }
+        setIsLoading(false);
       }
     }
 
