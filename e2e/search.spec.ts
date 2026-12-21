@@ -1,22 +1,33 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Character details', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/characters');
-  });
+test.describe('Search', () => {
+  test('search works correct', async ({ page }) => {
+    await page.goto('/');
 
-  test('character page works correct', async ({ page }) => {
+    const searchElem = page.getByPlaceholder('Search something...');
+
+    await searchElem.fill('a');
+    await searchElem.press('Enter');
+
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/characters' && url.searchParams.get('page') === '1',
+    );
+
+    await expect(page.getByText('Digimons')).toBeVisible();
     const cards = page.locator('.characters__item');
+
     const firstCard = cards.first();
-    await firstCard.click();
+    await expect(firstCard).toBeVisible();
 
-    await expect(page.locator('.character__fullinfo')).toBeVisible();
-    await expect(page.locator('.character__title')).toBeVisible();
+    await expect(firstCard.locator('.character__name')).toHaveText(/^a/i);
 
-    const characterName = await firstCard.locator('.character__name').innerText();
-    await expect(page.locator('.character__title')).toContainText(characterName);
+    await page.getByRole('button', { name: 'Next' }).click();
 
-    await page.locator('.character__close_btn').click();
-    await expect(page.locator('.character__fullinfo')).toBeHidden();
+    await searchElem.fill('b');
+    await searchElem.press('Enter');
+
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/characters' && url.searchParams.get('page') === '1',
+    );
   });
 });
