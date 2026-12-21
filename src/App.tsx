@@ -11,7 +11,7 @@ import Full from './Full/Full';
  */
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Full />
     </BrowserRouter>
   );

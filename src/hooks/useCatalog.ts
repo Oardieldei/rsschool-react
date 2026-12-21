@@ -42,7 +42,9 @@ const useCatalog = (
           setInfo(null);
         }
       } finally {
-        setIsLoading(false);
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     }
 
