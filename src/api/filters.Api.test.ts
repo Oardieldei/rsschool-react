@@ -132,31 +132,33 @@ describe('getFilterValueList', () => {
     vi.mocked(fetch)
       .mockResolvedValueOnce({
         ok: true,
-        json: async () => ({
-          content: {
-            fields: [
-              { id: 1, name: 'Baby II', href: '' },
-              { id: 2, name: 'Adult', href: '' },
-            ],
-          },
-          pageable: {
-            nextPage: 'https://digi-api.com/api/v1/level?page=1',
-          },
-        }),
+        json: () =>
+          Promise.resolve({
+            content: {
+              fields: [
+                { id: 1, name: 'Baby II', href: '' },
+                { id: 2, name: 'Adult', href: '' },
+              ],
+            },
+            pageable: {
+              nextPage: 'https://digi-api.com/api/v1/level?page=1',
+            },
+          }),
       } as Response)
       .mockResolvedValueOnce({
         ok: true,
-        json: async () => ({
-          content: {
-            fields: [
-              { id: 3, name: 'Perfect', href: '' },
-              { id: 4, name: 'Child', href: '' },
-            ],
-          },
-          pageable: {
-            nextPage: '',
-          },
-        }),
+        json: () =>
+          Promise.resolve({
+            content: {
+              fields: [
+                { id: 3, name: 'Perfect', href: '' },
+                { id: 4, name: 'Child', href: '' },
+              ],
+            },
+            pageable: {
+              nextPage: '',
+            },
+          }),
       } as Response);
 
     const data = await getFilterValueList('level');
