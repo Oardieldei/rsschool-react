@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation, useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
 import useCatalog from '../../../hooks/useCatalog';
 import DigimonCard from '../../components/DigimonCard/DigimonCard';
 import Button from '../../components/Button/Button';
@@ -9,7 +10,18 @@ const CharactersPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { search } = useLocation();
 
-  const page = Number(searchParams.get('page') || '0');
+  const requestedPage = Number(searchParams.get('page'));
+  const page = Number.isInteger(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
+  const apiPage = page - 1;
+
+  useEffect(() => {
+    if (searchParams.get('page') !== String(page)) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('page', String(page));
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [page, searchParams, setSearchParams]);
+
   const pageSize = 20;
   const attribute = searchParams.get('attribute') || undefined;
   const level = searchParams.get('level') || undefined;
@@ -23,7 +35,7 @@ const CharactersPage = () => {
   const exact = searchParams.get('exact') === 'true';
 
   const { info, isLoading, error } = useCatalog(
-    page,
+    apiPage,
     pageSize,
     attribute,
     level,
@@ -35,12 +47,7 @@ const CharactersPage = () => {
   const handlePageChange = (nextPage: number) => {
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
-
-      if (nextPage <= 0) {
-        next.delete('page');
-      } else {
-        next.set('page', String(nextPage));
-      }
+      next.set('page', String(Math.max(1, nextPage)));
 
       return next;
     });
@@ -75,7 +82,7 @@ const CharactersPage = () => {
           >
             Prev
           </Button>
-          <span>{page + 1}</span>
+          <span>{page}</span>
           <Button disabled={!info?.pageable?.nextPage} onClick={() => handlePageChange(page + 1)}>
             Next
           </Button>

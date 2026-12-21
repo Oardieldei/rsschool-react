@@ -93,7 +93,7 @@ describe('CharactersPage', () => {
   it('displays current page number', () => {
     renderPage('/characters?page=2');
 
-    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
   });
 
   it('Next button changes page in URL', async () => {
@@ -116,14 +116,14 @@ describe('CharactersPage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/characters?page=1');
   });
 
-  it('removes page parameter when going to the first page', async () => {
-    renderPage('/characters?page=1');
+  it('keeps page=1 in URL when going to the first page', async () => {
+    renderPage('/characters?page=2');
 
     await screen.findByText('Agumon');
 
     fireEvent.click(screen.getByRole('button', { name: 'Prev' }));
 
-    expect(screen.getByTestId('location')).toHaveTextContent('/characters');
+    expect(screen.getByTestId('location')).toHaveTextContent('/characters?page=1');
   });
 
   it('preserves search params in character detail links', async () => {

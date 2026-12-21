@@ -90,3 +90,12 @@
 - **Concepts explained:** `window.location`/`window.history` calls bypass React Router and break client-side navigation; `useNavigate` keeps navigation inside the router and preserves the SPA behavior.
 - **TODO:** Unit tests (Vitest/RTL) for routing/pagination/detail with mocked network; E2E tests (Playwright) for paginate/open-close detail/search/404; fix max-lines-per-function lint warnings; deploy app and add live link to PR.
 - **Skills used:** none
+
+## 2026-12-21 — Unit tests (Vitest/RTL) for routing, pagination, and detail view
+
+- **Did:** Added 15 test files (55 tests) covering `CharactersPage` (loading, error, card list, current page number, Prev/Next URL sync, detail link preserves search params), `CharacterPage` (loading, error, character data, Close navigates back with search), API modules (`catalogApi`, `characterApi`, `filtersApi`), hooks (`useCatalog`, `useCharacter`, `useFilterOptions`), and presentational components (`SearchElem`, `FiltersElem`, `Navigation`, `HeaderElem`, `DigimonDescriptionElem`, `CharacterSubInfo`). Network mocked via `vi.mock` of API modules; routing via `MemoryRouter`; assertions on user-visible behavior (text, href, location). `pnpm test` — 15 files / 55 tests passed; `pnpm coverage` — statements 90.33%, branches 79.48%, functions 90.74%, lines 92.89%, all above thresholds (80/50/50/80).
+- **Options considered:** Unit tests (Vitest + RTL, mocked network) vs E2E only; `BrowserRouter` vs `MemoryRouter` in unit tests; mocking API modules vs stubbing global `fetch`. Criteria: isolation of components/hooks, fast execution, coverage of routing/pagination/detail per Feature 8, no network dependency in CI.
+- **Decision & justification:** Student chose Vitest + RTL with mocked API modules and `MemoryRouter` for unit tests, reserving Playwright E2E for real user journeys against the built app.
+- **Concepts explained:** Coverage thresholds from `vite.config.ts` are enforced by `vitest run --coverage`; unit tests verify behavior via RTL queries by role/text, not implementation classes; `MemoryRouter` provides router context without browser history.
+- **TODO:** E2E tests (Playwright) for paginate/open-close detail/search/404; fix max-lines-per-function lint warnings; deploy app and add live link to PR.
+- **Skills used:** /test-ideas

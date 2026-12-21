@@ -20,7 +20,7 @@ const FiltersElem = () => {
       params.delete(key);
     }
 
-    params.set('page', '0');
+    params.set('page', '1');
 
     navigate({
       pathname: '/characters',

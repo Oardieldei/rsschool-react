@@ -22,7 +22,7 @@ const Full = () => {
       nextParams.delete('name');
     }
 
-    nextParams.set('page', '0');
+    nextParams.set('page', '1');
 
     navigate({
       pathname: '/characters',

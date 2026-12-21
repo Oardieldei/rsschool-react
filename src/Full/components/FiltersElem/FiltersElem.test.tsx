@@ -81,7 +81,7 @@ describe('FiltersElem', () => {
     });
 
     expect(screen.getByTestId('location')).toHaveTextContent(
-      '/characters?attribute=data&level=child&page=0',
+      '/characters?attribute=data&level=child&page=1',
     );
   });
 
@@ -92,6 +92,6 @@ describe('FiltersElem', () => {
       target: { value: '' },
     });
 
-    expect(screen.getByTestId('location')).toHaveTextContent('/characters?level=child&page=0');
+    expect(screen.getByTestId('location')).toHaveTextContent('/characters?level=child&page=1');
   });
 });
