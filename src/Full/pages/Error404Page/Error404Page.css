@@ -12,7 +12,8 @@
   max-width: 500px;
 }
 
-.page_404__back-btn {
+.page_404__back-btn,
+.page_404__catalog-btn {
   padding: 8px 20px;
   font-size: 16px;
 }

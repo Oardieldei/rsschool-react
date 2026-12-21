@@ -1,33 +1,24 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Search', () => {
+test.describe('404 error', () => {
   test('search works correct', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/ohwow');
 
-    const searchElem = page.getByPlaceholder('Search something...');
+    await expect(page.locator('.page_404__title')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Go Back' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Go to Catalog' })).toBeVisible();
 
-    await searchElem.fill('a');
-    await searchElem.press('Enter');
-
-    await expect(page).toHaveURL(
-      (url) => url.pathname === '/characters' && url.searchParams.get('page') === '1',
-    );
-
-    await expect(page.getByText('Digimons')).toBeVisible();
-    const cards = page.locator('.characters__item');
-
-    const firstCard = cards.first();
-    await expect(firstCard).toBeVisible();
-
-    await expect(firstCard.locator('.character__name')).toHaveText(/^a/i);
-
-    await page.getByRole('button', { name: 'Next' }).click();
-
-    await searchElem.fill('b');
-    await searchElem.press('Enter');
+    await page.getByRole('button', { name: 'Go to Catalog' }).click();
 
     await expect(page).toHaveURL(
       (url) => url.pathname === '/characters' && url.searchParams.get('page') === '1',
     );
+
+    await page.goto('/about');
+    await page.goto('/ohwow');
+
+    await page.getByRole('button', { name: 'Go Back' }).click();
+
+    await expect(page).toHaveURL('/about');
   });
 });

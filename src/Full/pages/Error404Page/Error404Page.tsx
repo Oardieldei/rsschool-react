@@ -26,7 +26,7 @@ const Error404Page = () => {
         onClick={() => {
           navigate('/characters?page=1');
         }}
-        className={`page_404__back-btn`}
+        className={`page_404__catalog-btn`}
       >
         Go to Catalog
       </Button>
