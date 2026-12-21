@@ -35,6 +35,7 @@ const FiltersElem = () => {
         value={searchParams.get('attribute') || ''}
         onChange={onFilterChange('attribute')}
         id="attr"
+        aria-label="Attribute"
       >
         <option value="">All Attributes</option>
         {options.attribute.map((attr) => (
@@ -49,6 +50,7 @@ const FiltersElem = () => {
         value={searchParams.get('level') || ''}
         onChange={onFilterChange('level')}
         id="lvl"
+        aria-label="Level"
       >
         <option value="">All Levels</option>
         {options.level.map((lvl) => (
@@ -62,6 +64,7 @@ const FiltersElem = () => {
         value={searchParams.get('xAntibody') || ''}
         onChange={onFilterChange('xAntibody')}
         id="xanti"
+        aria-label="X-Antibody"
       >
         <option value="">X-Antibody (All)</option>
         {options.xAntibody.map((val) => (
