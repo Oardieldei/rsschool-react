@@ -1,0 +1,13 @@
+.about__wrapper {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.about__text {
+  max-width: 500px;
+}

@@ -1,0 +1,24 @@
+.page_404 {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.page_404__message {
+  max-width: 500px;
+}
+
+.page_404__back-btn,
+.page_404__catalog-btn {
+  padding: 8px 20px;
+  font-size: 16px;
+}
+
+.page_404__title {
+  font-size: 80px;
+  font-weight: 700;
+}
