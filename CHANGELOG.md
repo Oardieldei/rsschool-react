@@ -39,3 +39,19 @@
 - **Decision & justification:** Two slices (products/cart), cart stores id+quantity only, custom hook for persistence — as previously logged.
 - **Concepts explained:** Redux Toolkit slice/thunk setup, Provider wiring, derived state via selectors.
 - **TODO:** dispatch fetchProducts on mount (not yet called); add selectors; implement persistence hook; build product/cart UI.
+
+## 2026-12-26 — Router choice
+
+- **Did:** Set up React Router with `BrowserRouter`, `AppLayout` with `Outlet`, routes for `/`, `/cart`, and `*` (404).
+- **Options considered:** React Router vs TanStack Router vs no router (light decision; routing isn't graded in this task). Criteria: what "persists across navigation" requires, setup cost, familiarity from the Routing task, fit with the rest of the stack.
+- **Decision & justification:** React Router — chosen to get extra practice with routing.
+- **Concepts explained:** Client-side routing with BrowserRouter/Outlet; basename from import.meta.env.BASE_URL for deploy.
+- **TODO:** no further router work planned for this task.
+
+## 2026-12-26 — Project skeleton and store wiring
+
+- **Did:** Built app skeleton: `Page` dispatches `fetchProducts` on mount; `TopElement` with `Logo` and `CartSummaryTheme` (CartSummary, Theme); `Catalog`, `Cart`, `Error404` placeholders; `Button` component; typed hooks in use. Build, lint, tests pass.
+- **Options considered:** N/A (progress note).
+- **Decision & justification:** N/A — progress note, no new decision; documents work done since initial store setup.
+- **Concepts explained:** App-level data fetching via thunk in useEffect; component composition; route-based layout.
+- **TODO:** add selectors; implement theme Context; wire product/cart UI; fix require-await warning in productsThunk.
