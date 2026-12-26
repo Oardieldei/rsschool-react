@@ -15,10 +15,10 @@ export const Filters = (props: FilterProps) => {
     const params = new URLSearchParams(searchParams);
     const key = 'filter';
 
-    if (value !== 'all') {
-      params.set(key, value);
-    } else {
+    if (value === 'all') {
       params.delete(key);
+    } else {
+      params.set(key, value);
     }
 
     params.set('page', '1');
