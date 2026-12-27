@@ -9,19 +9,17 @@ const itemsPerPage = 6;
 
 export const Catalog = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-
   const { items: products, isLoading, error } = useAppSelector((state) => state.products);
 
-  const category = searchParams.get('filter');
+  const categories =
+    !isLoading && !error ? ['all', ...new Set(products.map((item) => item.category))] : [];
 
+  const category = searchParams.get('filter');
   const filteredProducts = category
     ? products.filter((item) => item.category === category)
     : products;
 
   const pagesCount = Math.ceil(filteredProducts.length / itemsPerPage);
-  const categories =
-    !isLoading && !error ? ['all', ...new Set(products.map((item) => item.category))] : [];
-
   const requestedPage = Number(searchParams.get('page'));
   const page =
     Number.isInteger(requestedPage) && requestedPage >= 1 && requestedPage <= pagesCount
