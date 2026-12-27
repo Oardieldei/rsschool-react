@@ -12,22 +12,21 @@ export const Catalog = () => {
 
   const { items: products, isLoading, error } = useAppSelector((state) => state.products);
 
-  const pagesCount = Math.ceil(products.length / itemsPerPage);
-  const categories = ['all', ...new Set(products.map((item) => item.category))];
+  const category = searchParams.get('filter');
+
+  const filteredProducts = category
+    ? products.filter((item) => item.category === category)
+    : products;
+
+  const pagesCount = Math.ceil(filteredProducts.length / itemsPerPage);
+  const categories =
+    !isLoading && !error ? ['all', ...new Set(products.map((item) => item.category))] : [];
 
   const requestedPage = Number(searchParams.get('page'));
   const page =
     Number.isInteger(requestedPage) && requestedPage >= 1 && requestedPage <= pagesCount
       ? requestedPage
       : 1;
-
-  useEffect(() => {
-    if (searchParams.get('page') !== String(page)) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.set('page', String(page));
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [page, searchParams, setSearchParams]);
 
   const changePage = (newPage: number) => {
     setSearchParams((prev) => {
@@ -38,14 +37,26 @@ export const Catalog = () => {
     });
   };
 
+  useEffect(() => {
+    if (isLoading || error || pagesCount === 0) return;
+
+    if (searchParams.get('page') !== String(page)) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('page', String(page));
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [isLoading, error, pagesCount, page, searchParams, setSearchParams]);
+
+  const slicedProducts = filteredProducts.slice((page - 1) * itemsPerPage, page * itemsPerPage);
+
   return (
     <>
       {isLoading && <p>Loading...</p>}
       {!isLoading && error && <p>{`Error! ${error}`}</p>}
-      {products && (
+      {!isLoading && !error && products && (
         <div className="catalog__wrapper">
           <Filters categories={categories} />
-          <ProductList />
+          <ProductList products={slicedProducts} />
           <Pagination pages={pagesCount} changePage={changePage} />
         </div>
       )}

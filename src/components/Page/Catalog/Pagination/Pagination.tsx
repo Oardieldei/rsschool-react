@@ -20,6 +20,7 @@ export const Pagination = (props: PaginationProps) => {
             changePage(index + 1);
           }}
           disabled={Number(searchParams.get('page')) === index + 1}
+          className="catalog__pagination_btn"
         >
           {index + 1}
         </Button>
