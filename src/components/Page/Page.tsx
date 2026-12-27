@@ -6,13 +6,19 @@ import { Catalog } from './Catalog/Catalog';
 import { AppLayout } from '../../layouts/AppLayout';
 import { Cart } from './Cart/Cart';
 import { Error404 } from './Error404/Error404';
+import { useCartRestore } from '../../hooks/useCartRestore';
+import { useCartPersistence } from '../../hooks/useCartPersistence';
 
 export const Page = () => {
   const dispatch = useAppDispatch();
 
+  const isReady = useCartRestore();
+
   useEffect(() => {
     dispatch(fetchProducts());
   }, [dispatch]);
+
+  useCartPersistence(isReady);
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>

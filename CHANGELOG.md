@@ -63,3 +63,11 @@
 - **Decision & justification:** N/A — progress note, no new decision; implements previously logged cart slice shape (id + quantity) and derived totals.
 - **Concepts explained:** Reading store via useAppSelector; dispatching cart actions from components; deriving cart totals from cart + products.
 - **TODO:** implement cart persistence (localStorage via custom hook); add selectors; implement theme Context; add tests; fix require-await warning.
+
+## 2026-12-27 — Cart persistence (localStorage)
+
+- **Did:** Implemented `useCartRestore` (rehydrates cart from localStorage on mount with type validation) and `useCartPersistence` (writes cart to localStorage on change); added `updateCart` action; wired both hooks in `Page`.
+- **Options considered:** N/A (progress note; approach already logged as custom hook).
+- **Decision & justification:** N/A — progress note; implements previously logged custom hook persistence decision.
+- **Concepts explained:** Persistence hook pattern: restore on mount, persist on change; type guard for unknown localStorage data; Redux Toolkit `updateCart` replaces state immutably.
+- **TODO:** implement theme Context; add selectors; add tests; add E2E specs; fix require-await warning.
