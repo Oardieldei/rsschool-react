@@ -55,3 +55,11 @@
 - **Decision & justification:** N/A — progress note, no new decision; documents work done since initial store setup.
 - **Concepts explained:** App-level data fetching via thunk in useEffect; component composition; route-based layout.
 - **TODO:** add selectors; implement theme Context; wire product/cart UI; fix require-await warning in productsThunk.
+
+## 2026-12-27 — Cart UI implementation
+
+- **Did:** Implemented cart UI: `Cart` page lists cart items with product info, quantity, line totals, and grand total; `CartProduct` supports +/-, remove; `ProductItem` "Buy now" dispatches `addItem`; `CartSummary` in header now wired to store (was hardcoded); clear cart button.
+- **Options considered:** N/A (progress note).
+- **Decision & justification:** N/A — progress note, no new decision; implements previously logged cart slice shape (id + quantity) and derived totals.
+- **Concepts explained:** Reading store via useAppSelector; dispatching cart actions from components; deriving cart totals from cart + products.
+- **TODO:** implement cart persistence (localStorage via custom hook); add selectors; implement theme Context; add tests; fix require-await warning.
