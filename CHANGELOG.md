@@ -71,3 +71,11 @@
 - **Decision & justification:** N/A — progress note; implements previously logged custom hook persistence decision.
 - **Concepts explained:** Persistence hook pattern: restore on mount, persist on change; type guard for unknown localStorage data; Redux Toolkit `updateCart` replaces state immutably.
 - **TODO:** implement theme Context; add selectors; add tests; add E2E specs; fix require-await warning.
+
+## 2026-12-28 — Theme via Context API
+
+- **Did:** Implemented `ThemeContext` (`createContext`), `ThemeProvider` (useState + toggleTheme cycling light/red/dark, useEffect sets `data-theme` on `<html>`), `useTheme` hook, wired `ThemeProvider` in App; `Theme` component triggers toggle. No persistence (decided). Build passes.
+- **Options considered:** N/A (progress note; Context vs store already logged; chose createContext+Provider over React 19 `use` for learning).
+- **Decision & justification:** N/A — progress note; theme in Context per earlier decision; no persistence per student choice; createContext+Provider for learning.
+- **Concepts explained:** React Context API: createContext, Provider, useContext; direct DOM access in useEffect for theme attribute; Context has no selective subscription.
+- **TODO:** add CSS variables for themes; add selectors; add tests (store, components, theme context); add E2E specs; fix require-await warning.
