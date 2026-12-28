@@ -55,7 +55,7 @@ describe('Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    window.history.replaceState({}, '', '/');
+    window.history.replaceState({}, '', '/#/');
 
     vi.mocked(useCartRestore).mockReturnValue(true);
   });
@@ -67,7 +67,7 @@ describe('Page', () => {
   });
 
   it('renders cart on /cart route', () => {
-    window.history.replaceState({}, '', '/cart');
+    window.history.replaceState({}, '', '/#/cart');
 
     render(<Page />);
 
@@ -75,7 +75,7 @@ describe('Page', () => {
   });
 
   it('renders 404 on an unknown route', () => {
-    window.history.replaceState({}, '', '/unknown');
+    window.history.replaceState({}, '', '/#/unknown');
 
     render(<Page />);
 

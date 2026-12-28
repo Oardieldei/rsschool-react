@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes } from 'react-router-dom';
 import { fetchProducts } from '../../store/products/productsThunk';
 import { useAppDispatch } from '../../store/hooks';
 import { Catalog } from './Catalog/Catalog';
@@ -21,7 +21,7 @@ export const Page = () => {
   useCartPersistence(isReady);
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <HashRouter>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<Catalog />} />
@@ -29,6 +29,6 @@ export const Page = () => {
           <Route path="*" element={<Error404 />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 };
