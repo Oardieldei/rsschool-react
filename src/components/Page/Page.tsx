@@ -8,11 +8,31 @@ import { Cart } from './Cart/Cart';
 import { Error404 } from './Error404/Error404';
 import { useCartRestore } from '../../hooks/useCartRestore';
 import { useCartPersistence } from '../../hooks/useCartPersistence';
+import { useTheme } from '../../hooks/useTheme';
 
 export const Page = () => {
+  const themeContext = useTheme();
   const dispatch = useAppDispatch();
 
   const isReady = useCartRestore();
+
+  useEffect(() => {
+    if (localStorage.getItem('curTheme')) {
+      switch (localStorage.getItem('curTheme')) {
+        case 'light':
+          themeContext.changeTheme('light');
+          break;
+        case 'dark':
+          themeContext.changeTheme('dark');
+          break;
+        case 'red':
+          themeContext.changeTheme('red');
+          break;
+        default:
+          break;
+      }
+    }
+  }, []);
 
   useEffect(() => {
     dispatch(fetchProducts());

@@ -5,6 +5,7 @@ export type Theme = 'light' | 'dark' | 'red';
 export type ThemeContextValue = {
   theme: Theme;
   toggleTheme: () => void;
+  changeTheme: (theme: Theme) => void;
 };
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);

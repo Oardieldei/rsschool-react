@@ -188,7 +188,6 @@ h6 {
 .catalog__item_catgory {
   text-align: right;
   font-size: 12px;
-  color: rgb(81, 81, 81);
 }
 
 .catalog__item_description {
@@ -326,12 +325,30 @@ h6 {
   font-size: 16px;
 }
 
+.error__page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+.error__page__title {
+  font-size: 120px;
+}
+
+.error__page__go-home_btn {
+  font-size: 20px;
+  padding: 7px 15px;
+}
+
 :root[data-theme='light'] {
   --bg-color: #e2e1e1;
   --btn-color: rgb(0, 160, 214);
   --btn-text-color: rgb(34, 37, 36);
   --btn-hover-color: rgb(0, 184, 246);
   --text-color: #1f1f1f;
+  --card-category-color: rgb(81, 81, 81);
 }
 
 :root[data-theme='dark'] {
@@ -340,6 +357,7 @@ h6 {
   --btn-text-color: rgb(23, 37, 20);
   --btn-hover-color: rgb(132, 132, 132);
   --text-color: #f5f5f5;
+  --card-category-color: rgb(176, 176, 176);
 }
 
 :root[data-theme='red'] {
@@ -348,6 +366,7 @@ h6 {
   --btn-text-color: rgb(184, 184, 184);
   --btn-hover-color: rgb(79, 3, 3);
   --text-color: #f5f5f5;
+  --card-category-color: rgba(245, 162, 162, 0.774);
 }
 
 body,
@@ -372,4 +391,8 @@ body,
 .button:disabled {
   cursor: default;
   background-color: inherit;
+}
+
+.catalog__item_catgory {
+  color: var(--card-category-color);
 }

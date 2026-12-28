@@ -23,6 +23,10 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
     });
   };
 
+  const changeTheme = (theme: Theme) => {
+    setTheme(theme);
+  };
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -30,6 +34,7 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
   const value = {
     theme,
     toggleTheme,
+    changeTheme,
   };
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

@@ -8,5 +8,7 @@ export const useTheme = () => {
     throw new Error('No theme!');
   }
 
+  localStorage.setItem('curTheme', JSON.stringify(context.theme));
+
   return context;
 };
