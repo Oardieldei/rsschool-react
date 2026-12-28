@@ -79,3 +79,11 @@
 - **Decision & justification:** N/A — progress note; theme in Context per earlier decision; no persistence per student choice; createContext+Provider for learning.
 - **Concepts explained:** React Context API: createContext, Provider, useContext; direct DOM access in useEffect for theme attribute; Context has no selective subscription.
 - **TODO:** add CSS variables for themes; add selectors; add tests (store, components, theme context); add E2E specs; fix require-await warning.
+
+## 2026-12-28 — Selector extraction
+
+- **Did:** Extracted `selectTotalItems`, `selectTotalPrice`, `selectCartProducts` into `src/store/selectors.ts`; updated `Cart` and `CartSummary` to use them instead of inline computation.
+- **Options considered:** N/A (progress note).
+- **Decision & justification:** N/A — progress note, no new decision; implements previously logged derived-state-via-selectors approach.
+- **Concepts explained:** Centralizing derived state; reusable selectors; `useAppSelector` with selector functions.
+- **TODO:** add CSS variables for themes; add tests (store, components, theme context); add E2E specs; fix require-await warning.
